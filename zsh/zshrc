@@ -1,3 +1,4 @@
+export PATH="/Users/slavshik/.openclaw/bin:$PATH"
 # Agent shells: use lightweight shell config (skip p10k, autosuggestions, etc.)
 if [[ -n "$CLAUDECODE" || -n "$OPENCLAW" || -n "$GEMINI_AGENT" || -n "$PI_CODING_AGENT" ]]; then
   source ~/.dotfiles/zsh/zshrc.agent.zsh
@@ -67,14 +68,13 @@ command -v tmuxifier >/dev/null && eval "$(tmuxifier init -)"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# fnm (macOS keeps it in ~/Library, Linux follows XDG)
-if [[ $IS_MACOS == 1 ]]; then
-  FNM_PATH="$HOME/Library/Application Support/fnm"
-else
+# fnm: Homebrew puts the binary on PATH already; the curl installer drops it
+# in the fnm data dir instead, so add that dir only when the binary lives there.
+if ! command -v fnm >/dev/null 2>&1; then
   FNM_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/fnm"
+  [ -x "$FNM_PATH/fnm" ] && export PATH="$FNM_PATH:$PATH"
 fi
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
+if command -v fnm >/dev/null 2>&1; then
   eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 fi
 
@@ -113,3 +113,7 @@ esac
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/slavshik/.local/bin:$PATH"
