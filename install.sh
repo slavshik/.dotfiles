@@ -172,6 +172,35 @@ if [ "$IS_MACOS" = 0 ] && command -v go >/dev/null 2>&1; then
 	go_clone_install lf https://github.com/gokcehan/lf
 fi
 
+# Fonts: MesloLG Nerd Font (powerlevel10k glyphs, lsd/lf icons)
+echo ""
+echo "Fonts:"
+if [ "$IS_MACOS" = 1 ]; then
+	if ls ~/Library/Fonts/MesloLGLNerdFont-*.ttf >/dev/null 2>&1; then
+		ok "MesloLG Nerd Font (already installed)"
+	elif brew install --cask font-meslo-lg-nerd-font >/dev/null 2>&1; then
+		ok "MesloLG Nerd Font"
+	else
+		fail "MesloLG Nerd Font (brew cask)"
+	fi
+else
+	FONT_DIR="$HOME/.local/share/fonts/MesloLGNerdFont"
+	if ls "$FONT_DIR"/MesloLGLNerdFont-*.ttf >/dev/null 2>&1; then
+		ok "MesloLG Nerd Font (already installed)"
+	else
+		mkdir -p "$FONT_DIR"
+		tmpzip="$(mktemp)"
+		if curl -fsSL -o "$tmpzip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip &&
+			unzip -oq "$tmpzip" '*.ttf' -d "$FONT_DIR"; then
+			command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$FONT_DIR" >/dev/null 2>&1
+			ok "MesloLG Nerd Font → $FONT_DIR"
+		else
+			fail "MesloLG Nerd Font (download)"
+		fi
+		rm -f "$tmpzip"
+	fi
+fi
+
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
 echo ""

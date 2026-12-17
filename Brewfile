@@ -50,6 +50,7 @@ brew "joshmedeski/sesh/sesh"
 brew "yakitrak/yakitrak/obsidian-cli"
 
 # Casks
+cask "font-meslo-lg-nerd-font" # also installed by install.sh
 # cask "ngrok" # 403 For some reason
 
 # Go tools
