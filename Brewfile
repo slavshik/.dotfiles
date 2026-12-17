@@ -62,8 +62,8 @@ cargo "wasm-pack"
 # Python (uv)
 uv "mflux"
 
-# Bun (bun install -g)
-bun "ccusage"
+# npm globals (brew bundle has no bun extension)
+npm "ccusage"
 
 # Linters & git-hook tools
 brew "shellcheck"
